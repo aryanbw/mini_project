@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main id="home-app" class="page-center">
+        <section class="card home-card">
+            <div class="home-heading">
+                <div>
+                    <p class="kicker">Beranda</p>
+                    <h1>Home</h1>
+                </div>
+            </div>
+            <form class="form" @submit.prevent="update">
+                <label>Username<input v-model.trim="form.username" autocomplete="username" required></label>
+                <label>Password baru<input v-model="form.password" type="password" minlength="6" autocomplete="new-password" required></label>
+                <div class="home-actions">
+                    <button class="primary" :disabled="busy">{{ busy ? 'Memproses...' : 'Ubah' }}</button>
+                    <button class="danger" type="button" @click="logout">Logout</button>
+                </div>
+            </form>
+            <p v-if="notice" :class="['notice', noticeType]">{{ notice }}</p>
+        </section>
+    </main>
+    <script src="vuejs/vue.global.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

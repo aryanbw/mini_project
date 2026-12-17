@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrasi</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main id="register-app" class="page-center">
+        <section class="card auth-card">
+            <p class="kicker">Buat akun baru</p>
+            <h1>Registrasi</h1>
+            <form class="form" @submit.prevent="register">
+                <label>Username<input v-model.trim="form.username" autocomplete="username" required></label>
+                <label>Password<input v-model="form.password" type="password" minlength="6" autocomplete="new-password" required></label>
+                <div class="actions">
+                    <button class="primary" :disabled="busy">{{ busy ? 'Menyimpan...' : 'Simpan' }}</button>
+                    <button class="secondary" type="button" @click="goBack">Kembali</button>
+                </div>
+            </form>
+            <p v-if="notice" :class="['notice', noticeType]">{{ notice }}</p>
+        </section>
+    </main>
+    <script src="vuejs/vue.global.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
